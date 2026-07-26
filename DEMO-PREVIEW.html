@@ -1,0 +1,231 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>加密聊天 - Demo 预览</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f5f5f7; color: #1c1c1e;
+      padding: 40px 20px;
+    }
+    h1 { text-align: center; font-size: 28px; margin-bottom: 8px; }
+    .subtitle { text-align: center; color: #8e8e93; margin-bottom: 40px; }
+    .screens { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
+    .screen-card {
+      width: 340px;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+    .screen-card .label {
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #8e8e93;
+      background: #f5f5f7;
+      border-bottom: 1px solid #e5e5ea;
+    }
+    .screen-card .preview {
+      padding: 16px;
+      min-height: 520px;
+    }
+
+    /* Auth Preview */
+    .auth-preview { text-align: center; }
+    .auth-preview .logo {
+      width: 64px; height: 64px; background: #07C160; border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 30px; margin: 0 auto 12px; box-shadow: 0 6px 20px rgba(7,193,96,0.3);
+    }
+    .auth-preview h2 { font-size: 22px; margin-bottom: 4px; }
+    .auth-preview p { font-size: 13px; color: #8e8e93; margin-bottom: 20px; }
+    .tabs { display: flex; background: #f2f2f7; border-radius: 10px; padding: 3px; margin-bottom: 20px; }
+    .tabs div { flex: 1; padding: 8px; text-align: center; font-size: 14px; border-radius: 8px; }
+    .tabs .active { background: white; font-weight: 600; color: #07C160; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .input-demo { width: 100%; padding: 12px 14px; background: #f2f2f7; border: none; border-radius: 10px; margin-bottom: 10px; font-size: 15px; }
+    .btn-demo { width: 100%; padding: 12px; background: #07C160; color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; text-align: center; }
+
+    /* Lobby Preview */
+    .nav-demo { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 16px; border-bottom: 0.5px solid #e5e5ea; }
+    .nav-demo .title { font-size: 18px; font-weight: 600; }
+    .user-row { display: flex; align-items: center; gap: 10px; padding: 12px 0; }
+    .avatar-demo { width: 40px; height: 40px; border-radius: 50%; background: #e8e8ed; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .actions { display: flex; gap: 8px; margin: 8px 0; }
+    .action-btn { flex: 1; display: flex; align-items: center; gap: 8px; background: white; padding: 12px; border-radius: 12px; border: 1px solid #e5e5ea; font-size: 13px; }
+    .action-btn .icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .room-item { display: flex; align-items: center; gap: 10px; padding: 12px; background: #f9f9f9; border-radius: 12px; margin-top: 8px; }
+    .room-item .tag { font-size: 11px; padding: 3px 8px; border-radius: 8px; background: #07C160; color: white; margin-left: auto; }
+
+    /* Chat Preview */
+    .chat-nav { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 0.5px solid #e5e5ea; }
+    .chat-nav .back { font-size: 20px; }
+    .chat-nav .title { font-size: 16px; font-weight: 600; }
+    .bubble-wrap { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; }
+    .bubble { max-width: 75%; padding: 10px 14px; border-radius: 16px; font-size: 14px; }
+    .bubble.me { align-self: flex-end; background: #07C160; color: white; border-radius: 16px 4px 16px 16px; }
+    .bubble.other { align-self: flex-start; background: #e8e8ed; border-radius: 4px 16px 16px 16px; }
+    .bubble.system { align-self: center; background: transparent; color: #8e8e93; font-size: 12px; }
+    .chat-input-bar { display: flex; gap: 8px; padding-top: 12px; border-top: 0.5px solid #e5e5ea; }
+    .chat-input-bar input { flex: 1; padding: 10px 16px; background: #f2f2f7; border: none; border-radius: 20px; }
+    .chat-input-bar .send { width: 36px; height: 36px; border-radius: 50%; background: #07C160; color: white; display: flex; align-items: center; justify-content: center; }
+
+    /* Games */
+    .game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .game-card-demo { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px; background: #f2f2f7; border-radius: 14px; font-size: 13px; }
+    .game-card-demo .gicon { font-size: 28px; }
+
+    .features { max-width: 800px; margin: 40px auto; background: white; border-radius: 16px; padding: 32px; }
+    .features h3 { margin-bottom: 16px; font-size: 18px; }
+    .features ul { columns: 2; list-style: none; }
+    .features li { padding: 8px 0; border-bottom: 1px solid #f2f2f7; font-size: 14px; }
+    .features li:before { content: "✓ "; color: #07C160; font-weight: bold; }
+
+    .next-steps { max-width: 800px; margin: 24px auto; background: #e8f5e9; border-radius: 16px; padding: 24px; }
+    .next-steps h3 { color: #07C160; margin-bottom: 12px; }
+    .next-steps ol { padding-left: 20px; }
+    .next-steps li { margin-bottom: 8px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>💬 加密聊天室</h1>
+  <p class="subtitle">完整功能预览 · WeChat + iOS 26 风格</p>
+
+  <div class="screens">
+    <!-- 1. Auth -->
+    <div class="screen-card">
+      <div class="label">🔐 登录 / 注册</div>
+      <div class="preview auth-preview">
+        <div class="logo">💬</div>
+        <h2>加密聊天</h2>
+        <p>安全 · 快速 · 有趣</p>
+        <div class="tabs">
+          <div class="active">登录</div>
+          <div>注册</div>
+        </div>
+        <div class="input-demo" style="color:#c7c7cc;">your@email.com</div>
+        <div class="input-demo" style="color:#c7c7cc;">&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;</div>
+        <div class="btn-demo">登录</div>
+      </div>
+    </div>
+
+    <!-- 2. Lobby -->
+    <div class="screen-card">
+      <div class="label">🏠 大厅</div>
+      <div class="preview">
+        <div class="nav-demo">
+          <span class="title">💬 加密聊天</span>
+          <span>🌙 ⚙️</span>
+        </div>
+        <div class="user-row">
+          <div class="avatar-demo">🚀</div>
+          <div><div style="font-weight:600;font-size:15px;">小明</div><div style="font-size:12px;color:#8e8e93;">xiaoming@email.com</div></div>
+        </div>
+        <div class="actions">
+          <div class="action-btn"><div class="icon" style="background:#edfcf2;">📝</div>创建房间</div>
+          <div class="action-btn"><div class="icon" style="background:#ebf5ff;">🔑</div>加入房间</div>
+        </div>
+        <div style="font-size:13px;color:#8e8e93;font-weight:600;margin:12px 0 8px;">我的房间</div>
+        <div class="room-item">
+          <div>💬</div>
+          <div><div style="font-weight:500;font-size:14px;">房间 123456</div><div style="font-size:11px;color:#8e8e93;">1/2 人</div></div>
+          <div class="tag">等待中</div>
+        </div>
+        <div class="room-item">
+          <div>💬</div>
+          <div><div style="font-weight:500;font-size:14px;">房间 654321</div><div style="font-size:11px;color:#8e8e93;">2/2 人</div></div>
+          <div class="tag" style="background:#ff9500;">聊天中</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Chat -->
+    <div class="screen-card">
+      <div class="label">💬 聊天室</div>
+      <div class="preview">
+        <div class="chat-nav">
+          <span class="back">←</span>
+          <span class="title">房间 123456</span>
+          <span style="margin-left:auto;font-size:12px;color:#8e8e93;">💬 聊天中</span>
+        </div>
+        <div class="bubble-wrap" style="min-height:300px;">
+          <div class="bubble system">你加入了房间</div>
+          <div class="bubble other">嘿，来了啊！</div>
+          <div class="bubble me">来玩石头剪刀布？</div>
+          <div class="bubble system">✂️ 石头剪刀布: 你赢了！</div>
+          <div style="display:flex;align-items:center;gap:6px;align-self:center;background:#f2f2f7;padding:8px 16px;border-radius:12px;font-size:13px;color:#8e8e93;">
+            🎲 正在等待对手掷骰子...
+          </div>
+        </div>
+        <div class="chat-input-bar">
+          <div style="width:36px;height:36px;border-radius:50%;background:#f2f2f7;display:flex;align-items:center;justify-content:center;font-size:16px;">🎮</div>
+          <input placeholder="输入消息..." value="哈哈，再来一局！">
+          <div class="send">➤</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Settings & Games -->
+    <div class="screen-card">
+      <div class="label">🎮 小游戏 · ⚙️ 设置</div>
+      <div class="preview">
+        <div class="game-grid">
+          <div class="game-card-demo"><span class="gicon">✂️</span>石头剪刀布</div>
+          <div class="game-card-demo"><span class="gicon">🎲</span>掷骰子</div>
+          <div class="game-card-demo"><span class="gicon">🔢</span>猜数字</div>
+          <div class="game-card-demo"><span class="gicon">❌</span>井字棋</div>
+        </div>
+        <div style="margin-top:16px;padding-top:16px;border-top:1px solid #e5e5ea;">
+          <div style="font-size:12px;font-weight:600;color:#8e8e93;margin-bottom:8px;">头像</div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px;">
+            <div style="aspect-ratio:1;border-radius:50%;background:#f2f2f7;display:flex;align-items:center;justify-content:center;font-size:18px;border:2.5px solid #07C160;">🚀</div>
+            <div style="aspect-ratio:1;border-radius:50%;background:#f2f2f7;display:flex;align-items:center;justify-content:center;font-size:18px;">😎</div>
+            <div style="aspect-ratio:1;border-radius:50%;background:#f2f2f7;display:flex;align-items:center;justify-content:center;font-size:18px;">🦊</div>
+            <div style="aspect-ratio:1;border-radius:50%;background:#f2f2f7;display:flex;align-items:center;justify-content:center;font-size:18px;">🐱</div>
+            <div style="aspect-ratio:1;border-radius:50%;background:#f2f2f7;display:flex;align-items:center;justify-content:center;font-size:18px;">🐶</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <div style="flex:1;padding:8px;text-align:center;background:#f2f2f7;border-radius:8px;font-size:13px;font-weight:600;">☀️ 浅色</div>
+            <div style="flex:1;padding:8px;text-align:center;background:white;border-radius:8px;font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">🌙 深色</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="features">
+    <h3>✅ 完整功能清单</h3>
+    <ul>
+      <li>邮箱注册 / 登录（无需验证码）</li>
+      <li>6位密码创建 / 加入房间</li>
+      <li>5分钟自动过期</li>
+      <li>实时文字聊天</li>
+      <li>石头剪刀布</li>
+      <li>掷骰子</li>
+      <li>猜数字</li>
+      <li>井字棋</li>
+      <li>深色 / 浅色模式</li>
+      <li>20个 Emoji 头像可选</li>
+      <li>iOS 风格设计</li>
+      <li>移动端适配</li>
+      <li>退出登录</li>
+      <li>查看房间信息</li>
+    </ul>
+  </div>
+
+  <div class="next-steps">
+    <h3>🚀 部署步骤</h3>
+    <ol>
+      <li>打开 <strong>leancloud.cn</strong> 注册 → 创建应用 → 获取 App ID / App Key</li>
+      <li>填入 <code>js/config.js</code></li>
+      <li>在 LeanCloud 控制台开启 <strong>「数据存储」</strong> 服务</li>
+      <li>将 <code>chat-app/</code> 整个文件夹上传到 GitHub</li>
+      <li>用 <strong>Vercel</strong> 导入仓库 → 自动部署完成</li>
+      <li>把网址分享给朋友，就能一起用了！</li>
+    </ol>
+  </div>
+</body>
+</html>
